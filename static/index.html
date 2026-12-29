@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rewind · Backup recovery</title>
+<link rel="stylesheet" href="/static/app.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><nav>
+<button class="brand plain" data-action="home" aria-label="Rewind home"><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#006b50"/><path d="M19 11L7 20l12 9zm13 0L20 20l12 9z" stroke="#beffda" stroke-width="2" stroke-linejoin="round" fill="#beffda"/></svg>Rewind</button>
+<div class="line"><button class="plain" data-action="help"><i data-icon="help"></i>How it works</button><button data-action="box"><i data-icon="box"></i>Connect Box</button></div>
+</nav></header>
+<main id="screen" tabindex="-1"></main>
+<template id="home">
+<div class="hero">
+<div>
+<div class="eyebrow"><i data-icon="shield"></i>Personal backup recovery</div>
+<h1>Would your backup<br> survive <em>losing <span style="white-space:nowrap">your device?</span></em></h1>
+<p class="intro">Restore files in a temporary workspace, check every byte against a trusted reference, and rescue missing files from older backups.</p>
+<div class="line actions"><button class="primary" data-action="local">Run a recovery rehearsal <i data-icon="arrow"></i></button><button data-action="memories"><i data-icon="play"></i>Try a sample backup</button></div>
+<button class="plain resume" hidden data-action="resume"><i data-icon="history"></i>Return to last rehearsal</button>
+</div>
+<img src="/static/drive.svg" alt="" class="drive">
+</div>
+<section class="library">
+<div class="between"><h2>Sample backups</h2><span class="muted">Synthetic files · No setup needed</span></div>
+<div class="samples">
+<button data-action="memories"><i class="tile" data-icon="photo"></i><span>Forgotten memories<small>Photos across two backups</small></span><i data-icon="up"></i></button>
+<button data-action="documents"><i class="tile blue" data-icon="file"></i><span>Important documents<small>Renamed and edited files</small></span><i data-icon="up"></i></button>
+<button data-action="loss"><i class="tile purple" data-icon="phone"></i><span>Device loss<small>Mixed files across three backups</small></span><i data-icon="up"></i></button>
+</div>
+</section>
+</template>
+<footer><i data-icon="lock"></i>Read-only backups<span>·</span>Export requires approval</footer>
+<dialog aria-labelledby="title"><button class="close plain" data-action="close" aria-label="Close">×</button><div id="modal"></div></dialog>
+<div id="error" role="alert" hidden></div>
+</body></html>

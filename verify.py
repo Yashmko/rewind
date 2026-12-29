@@ -1,6 +1,9 @@
 """Independent, standard-library verification of a REWIND export."""
 
-import hashlib, json, sys, zipfile
+import hashlib
+import json
+import sys
+import zipfile
 from pathlib import Path
 
 
@@ -20,7 +23,7 @@ def verify(reference, report, bundle):
             if z.getinfo(name).file_size != item["size"]:
                 raise ValueError("Size mismatch")
             with z.open(name) as f:
-                if hashlib.file_digest(f, "sha256").hexdigest() != item["sha256"]:
+                if hashlib.file_digest(f, "sha256").hexdigest() != item["sha256"]:  # type: ignore[call-overload]
                     raise ValueError("Content mismatch")
     return len(names), len(expected)
 

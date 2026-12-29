@@ -1,5 +1,8 @@
-import unittest, tempfile, json
+import json
+import tempfile
+import unittest
 from pathlib import Path
+
 import rewind as rw
 from samples import ROOT
 from verify import verify

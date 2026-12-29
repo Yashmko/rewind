@@ -1,9 +1,13 @@
 """Generate deterministic synthetic ZIPs without shipping an originals directory."""
 
-from pathlib import Path
+import hashlib
+import json
+import zipfile
 from io import BytesIO
-import json, hashlib, zipfile
+from pathlib import Path
+
 from PIL import Image, ImageDraw
+
 from rewind import validate
 
 ROOT = Path(__file__).parent / "fixtures"

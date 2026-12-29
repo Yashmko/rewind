@@ -1,9 +1,21 @@
 """Trusted inventory and recovery primitives. Never extract an archive path."""
 
-import hashlib, html, json, mimetypes, os, re, shutil, stat, struct, unicodedata, zipfile, zlib
+import hashlib
+import html
+import json
+import mimetypes
+import os
+import re
+import shutil
+import stat
+import struct
+import unicodedata
+import zipfile
+import zlib
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+
 from PIL import Image
 
 MB = 1024**2
@@ -23,7 +35,7 @@ def check(ok, reason):
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def digest(path):
@@ -40,8 +52,8 @@ def unique(pairs):
 
 
 def names(entries):
-    files = set()
-    folders = set()
+    files: set[str] = set()
+    folders: set[str] = set()
     seen = set()
     for path, folder in entries:
         check(
@@ -193,6 +205,10 @@ def archive(path):
                 i.file_size <= max(i.compress_size, 1) * RATIO,
                 "Excessive compression ratio",
             )
+            check(
+                i.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED),
+                "Unsupported ZIP compression",
+            )
             check(not i.flag_bits & 1, "Encrypted ZIP unsupported")
         return z
     except Exception:
@@ -299,6 +315,7 @@ def scan(report, path, work, index, notify=noop):
         direct[f["path"]] = row
     with archive(path) as z:
         members = [i for i in z.infolist() if not i.is_dir()]
+        # Prefer exact paths even when multiple reference files have identical bytes.
         members.sort(key=lambda i: i.filename not in direct)
         for pos, entry in enumerate(members):
             notify("RESTORING", pos, len(members))
@@ -344,6 +361,13 @@ def scan(report, path, work, index, notify=noop):
                 if len(row["options"]) < 8:
                     row["options"].append(observed)
                 if row.get("source"):
+                    if (
+                        name == row["expected"]["path"]
+                        and row["source"]["snapshot"] == index
+                    ):
+                        row["source"] = observed
+                        if not index:
+                            row["status"] = "VERIFIED"
                     continue
                 row["status"] = "RECOVERABLE"
                 notify("VERIFYING", pos, len(members))
@@ -379,7 +403,7 @@ def rehearse(paths, m, work, report=None, notify=noop, checkpoint=noop, fetch=No
         if index and (not m or report["verified"] == len(report["rows"])):
             break
         notify("SEARCHING_ALTERNATIVES" if index else "DISCOVERING", 0, 0)
-        snap = dict(index=index)
+        snap: dict = dict(index=index)
         try:
             if fetch:
                 fetch(index, path)
@@ -425,7 +449,7 @@ def export(report, work, target, selected, notify=noop):
         for f in chosen.values():
             with z.open(f["path"]) as stream:
                 check(
-                    hashlib.file_digest(stream, "sha256").hexdigest() == f["sha256"],
+                    hashlib.file_digest(stream, "sha256").hexdigest() == f["sha256"],  # type: ignore[call-overload]
                     "Export failed read-back",
                 )
     temp.replace(target)
