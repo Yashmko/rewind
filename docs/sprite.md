@@ -28,3 +28,20 @@ A passing run requires listing, authorized downloads, one latest and two earlier
 ## Offline development
 
 `REWIND_OFFLINE_BOX=1 .venv/bin/python app.py` serves the same selector backed by the synthetic memories folder. The interface labels the adapter. The live command explicitly refuses this mode. Transport tests simulate provider responses and timeouts. These checks do not establish that a live account has the right URL, redirects or scopes.
+
+## Cold restart evidence · pending live execution
+
+Use a dedicated, disposable Sprite with no other workloads. Confirm the no-card balance before any command that starts it. The deployment includes restart_check.py. Run the first command inside the installed project with the Box IDs of the unchanged synthetic reference and ZIPs. Keep the IDs private.
+
+```sh
+.venv/bin/python restart_check.py REFERENCE_ID LATEST_ID EARLIER_ID
+```
+
+Wait for the approval checkpoint. From your local computer run the following with the same organization and Sprite as the deployment. This stops every process on that dedicated Sprite and retains files. Do not use it on a shared computer.
+
+```sh
+fly sprites stop --cold -o "$FLY_ORG" "$SPRITE"
+fly sprites exec -o "$FLY_ORG" -s "$SPRITE" --tty -- sh
+```
+
+Return to the same deployment directory within an hour and run `.venv/bin/python restart_check.py` with no arguments. Approve only the three synthetic copies. The check requires a changed Linux boot ID and an identical saved report. It verifies the approved export independently before printing an allowlisted summary of timestamps, hashes and counts. Inspect the summary before sharing. Keep the session file and raw reports private. If the platform keeps the same boot ID, the check deliberately reports inconclusive. Capture the actual stop and wake confirmation separately. The checkpoint covers persistence at approval. The local process crash test separately exercises interruption during search.

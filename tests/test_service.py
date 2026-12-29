@@ -234,3 +234,31 @@ class Transport(unittest.TestCase):
         ):
             live_check.run("11", "12", "13")
             self.assertIn("PASS", log.call_args.args[0])
+
+    def test_restart_gate_with_synthetic_transport(self):
+        import connector
+        import restart_check
+
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch(
+                "connector.Box", return_value=connector.Local(ROOT / "memories")
+            ) as mocked,
+            patch.dict(os.environ, REWIND_OFFLINE_BOX="0"),
+            patch("restart_check.boot", side_effect=["first", "first", "second"]),
+            patch("builtins.input", return_value="y"),
+            patch("builtins.print") as log,
+        ):
+            mocked.return_value.label = "Box"
+            original = agent.Box
+            self.addCleanup(setattr, agent, "Box", original)
+            agent.Box = mocked
+            folder = Path(tmp)
+            restart_check.check(folder, ["3", "1", "2"])
+            with self.assertRaisesRegex(SystemExit, "inconclusive"):
+                restart_check.check(folder, [])
+            restart_check.check(folder, [])
+            result = json.loads(log.call_args.args[0])
+            self.assertEqual(result["verified_export"], 3)
+            self.assertNotIn("token", result)
+            self.assertFalse((folder / "session").exists())

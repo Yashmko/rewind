@@ -37,6 +37,23 @@ def fixture(d, n, failed):
         (d / "1.zip").write_bytes(b"incomplete")
 
 
+def search_latest(z, files):
+    """Hash every current member once, regardless of name or folder."""
+    index: dict[tuple[int, str], str] = {}
+    for member in z.infolist():
+        if not member.is_dir():
+            with z.open(member) as stream:
+                h = hashlib.sha256()
+                while chunk := stream.read(65536):
+                    h.update(chunk)
+                index.setdefault((member.file_size, h.hexdigest()), member.filename)
+    return {
+        i: index[key]
+        for i, f in enumerate(files)
+        if (key := (f["size"], f["sha256"])) in index
+    }
+
+
 def run(d, method):
     m = rewind.load_manifest(d / "reference.json")
     n = len(m["files"])
@@ -51,6 +68,9 @@ def run(d, method):
         }
         assert sum(x["current"] == "MISSING" for x in r["rows"]) == n * 3 // 10
         assert sum(x["current"] == "CHANGED" for x in r["rows"]) == n * 2 // 10
+    elif method == "B2":
+        with zipfile.ZipFile(d / "0.zip") as z:
+            hits = search_latest(z, m["files"])
     else:
         with zipfile.ZipFile(d / "0.zip") as z:
             names = set(z.namelist())
@@ -96,7 +116,7 @@ if __name__ == "__main__":
         )
         print(
             """
-A accepts names at expected paths. B checks SHA-256 at those paths. C runs the REWIND rehearsal with rename search, older snapshots, temporary writes and read-back. One wall-clock observation per method and size in separate processes, warm local filesystem possible. Peak RSS includes interpreter and libraries. Excludes generation, manifest parsing, ground-truth scoring, HTTP, journaling and approved ZIP packaging.
+A accepts names at expected paths. B checks SHA-256 at those paths. B2 streams every file in the latest ZIP into a size and SHA-256 index and matches the inventory independently of names, including renames. C runs the REWIND rehearsal with rename search, older snapshots, temporary writes and read-back. One wall-clock observation per method and size in separate processes, warm local filesystem possible. Peak RSS includes interpreter and libraries. Excludes generation, manifest parsing, ground-truth scoring, HTTP, journaling and approved ZIP packaging.
 
 For every ten 8 KiB synthetic files, five exact paths match, two are edited and three paths are absent. One of the absent files was renamed. An older ZIP can supply one edited and one absent file. Six are recoverable from current content and eight across both ZIPs, except the final 100-file block where the older ZIP is deliberately unreadable and only six per ten are recoverable. Wrong counts positive findings that accept incorrect bytes, compared separately against regenerated ground truth. Gap counts expected files without a correct result from that method. Only C writes restored files.
 
@@ -107,7 +127,7 @@ For every ten 8 KiB synthetic files, five exact paths match, two are edited and 
         for count, bad in [(10, False), (100, False), (1000, False), (100, True)]:
             with tempfile.TemporaryDirectory() as folder:
                 fixture(Path(folder), count, bad)
-                for method in "ABC":
+                for method in ("A", "B", "B2", "C"):
                     subprocess.run(
                         [sys.executable, __file__, folder, method], check=True
                     )

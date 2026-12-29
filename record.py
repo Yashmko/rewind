@@ -1,6 +1,8 @@
 """Record the real local upload journey, independently verify both downloads."""
 
+import html
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -69,8 +71,21 @@ def shoot(page, url, folder):
     assert verify(
         ref / "reference.json", folder / "report.json", folder / "recovery.zip"
     ) == (3, 4)
+    result = subprocess.check_output(
+        [
+            sys.executable,
+            "verify.py",
+            ref / "reference.json",
+            folder / "report.json",
+            folder / "recovery.zip",
+        ],
+        text=True,
+    )
     at(84)
-    page.evaluate("window.scrollTo({top:100,behavior:'smooth'})")
+    page.set_content(f"""<body style="background:#122c25;color:white;font:32px Arial;padding:170px 100px">
+    <p style="color:#8affc6">REWIND · Independent verification</p>
+    <pre style="font-size:25px">$ python verify.py reference.json report.json recovery.zip</pre>
+    <h2>{html.escape(result)}</h2><p>Local rehearsal · Synthetic backups</p></body>""")
     at(92)
 
 

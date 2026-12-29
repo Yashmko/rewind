@@ -51,9 +51,16 @@ The agent saves progress after each snapshot. After an interruption it rechecks 
 
 ## What the rehearsal adds
 
-On a synthetic set of 1,000 files, **700 expected names existed, 500 matched at the expected path and 800 files were restored**. The agent accepted zero incorrect files. The other 200 remained unresolved.
+In a [synthetic test](BENCHMARKS.md) with 1,000 expected files, counting names overestimated the latest backup. A full hash search found 100 renamed files. **Earlier snapshots contributed another 200 exact copies** beyond what a search of every current file could find.
 
-The [benchmark](BENCHMARKS.md) compares path lookup, current-path hashing and multi-snapshot recovery against known 8 KiB originals. It includes a failed older backup. These measurements describe the fixtures only.
+| Method | Correct files | Incorrect accepts | Elapsed |
+| --- | ---: | ---: | ---: |
+| Name exists | 500 | 200 | 5.31 ms |
+| Hash at expected path | 500 | 0 | 21.29 ms |
+| Hash every current file, including renames | 600 | 0 | 19.75 ms |
+| Rewind restore and read-back across snapshots | 800 | 0 | 309.25 ms |
+
+Only Rewind wrote temporary copies. 200 files stayed unresolved. Each method ran once in a separate process using known 8 KiB originals. Times are machine-specific. When the older ZIP was unreadable, Rewind and the full current search both found 60 of 100.
 
 ## Your own backups
 

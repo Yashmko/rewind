@@ -2,7 +2,19 @@
 
 **Local development complete — live competition integration pending.** No public repository, demo upload, announcement or entry has been posted.
 
-## Entry draft
+## Submission fields · hold until authorized
+
+| Field | Prepared value |
+| --- | --- |
+| Agent | REWIND |
+| Entrant, contact email, Fly email | Owner to enter privately |
+| Connector | Box via Fly Sprites 2, pending live proof |
+| Code | https://github.com/Yashmko/rewind stays private pending explicit public-release approval |
+| Demo | Use a public link to the reviewed live video after approval. The private release contains local footage only. |
+| Social post | URL pending approval and publication |
+| Judge notes | In the synthetic 1,000-file benchmark, hashing the entire latest ZIP located 600 exact matches including renames. Rehearsing across snapshots restored 800. Check benchmark.py and verify.py for reproducible evidence. |
+
+## Description
 
 **Rewind** answers “What could I actually recover if my device disappeared?” It rehearses a restore using a trusted inventory, searches older ZIP backups for missing or changed files, and gives you a verified download plus an honest list of what is still missing.
 
@@ -34,7 +46,7 @@ For the local cut, install QA dependencies, Chromium, Playwright FFmpeg and syst
 sh scripts/render.sh ../recording
 ```
 
-The recording script starts a temporary loopback instance and verifies the real downloads. The render script adds [captions](demo.srt) and trims the trailing hold to 90 seconds. The included local recording predates minor copy and evidence-label refinements.
+The recording script starts a temporary loopback instance and verifies the real downloads. The render script adds [captions](demo.srt) and trims the trailing hold to 90 seconds. The v0.1.1 local recording ends with actual output from verify.py. For a live take, hide folder names, Box IDs, file IDs and private URLs throughout. Show a sanitized restart result from restart_check.py alongside the independent verification. Do not use the offline adapter for a competition take.
 
 ## Compliance and release checklist
 
