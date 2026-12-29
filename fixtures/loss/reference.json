@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "created": "2026-12-26T08:00:00+00:00",
+  "snapshot": "loss",
+  "files": [
+    {
+      "path": "Coast.png",
+      "size": 3919,
+      "sha256": "db338daf41acda21956002f05e6bd99be11b14736e9f87a51c90d96784469b99"
+    },
+    {
+      "path": "First snow.png",
+      "size": 3883,
+      "sha256": "79328c549435ae7274a6abb46d65fc927f452a749429de2a0d2b247f160d5a1e"
+    },
+    {
+      "path": "Cabin.png",
+      "size": 3853,
+      "sha256": "b677a8a8b877bbd20ea2c73f6a7bf6822a43f80f9f7820406f55c5c998305440"
+    },
+    {
+      "path": "Summit.png",
+      "size": 3862,
+      "sha256": "e998ff3d8a1517da30530a8b4e5587e08e498b68ea49aba636c4daa57bb5fc08"
+    },
+    {
+      "path": "Lease.txt",
+      "size": 23,
+      "sha256": "6f3721df0e0832e84bbca1feca306ee0087f81ca4b5b2cd1a9f6372f79ad04c4"
+    },
+    {
+      "path": "Tax return.txt",
+      "size": 21,
+      "sha256": "7448c63734eafae22daba3a1c9155a042554f131adc1a0c5c32113f942ab7e4b"
+    },
+    {
+      "path": "Passport.txt",
+      "size": 22,
+      "sha256": "a18d8af9340d3f6eba02ed198037050e2fdc99074b68dce1cf76332ca89047c3"
+    },
+    {
+      "path": "Receipts.csv",
+      "size": 17,
+      "sha256": "d534e6893482a45f9f1f40a79a50e31f848eede2afe1abd4a413bc9d51365996"
+    }
+  ]
+}

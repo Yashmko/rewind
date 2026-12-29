@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "created": "2026-12-26T08:00:00+00:00",
+  "snapshot": "clean",
+  "files": [
+    {
+      "path": "Lease.txt",
+      "size": 23,
+      "sha256": "6f3721df0e0832e84bbca1feca306ee0087f81ca4b5b2cd1a9f6372f79ad04c4"
+    },
+    {
+      "path": "Tax return.txt",
+      "size": 21,
+      "sha256": "7448c63734eafae22daba3a1c9155a042554f131adc1a0c5c32113f942ab7e4b"
+    },
+    {
+      "path": "Passport.txt",
+      "size": 22,
+      "sha256": "a18d8af9340d3f6eba02ed198037050e2fdc99074b68dce1cf76332ca89047c3"
+    },
+    {
+      "path": "Receipts.csv",
+      "size": 17,
+      "sha256": "d534e6893482a45f9f1f40a79a50e31f848eede2afe1abd4a413bc9d51365996"
+    }
+  ]
+}

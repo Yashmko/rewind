@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "created": "2026-12-26T08:00:00+00:00",
+  "snapshot": "unsupported",
+  "files": [
+    {
+      "path": "Lake.heic",
+      "size": 9,
+      "sha256": "b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2",
+      "pair": "synthetic-001"
+    },
+    {
+      "path": "Lake.mov",
+      "size": 6,
+      "sha256": "5ad38304b535c2987dbd24657c1a11b884984ff600d9f389deb0d4e634fee792",
+      "pair": "synthetic-001"
+    }
+  ]
+}
