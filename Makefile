@@ -19,3 +19,9 @@ samples:
 	$(PY) samples.py
 bench:
 	$(PY) benchmark.py
+
+.PHONY: package-check
+package-check:
+	$(PY) scripts/check_package.py
+	$(PY) verify.py fixtures/memories/reference.json examples/report.json examples/recovery.zip
+	$(PY) replay.py fixtures/memories/reference.json examples/report.json fixtures/memories/0.zip fixtures/memories/1.zip

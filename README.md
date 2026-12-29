@@ -1,4 +1,4 @@
-# Rewind
+# REWIND
 
 **Would your backup survive losing your device?**
 
@@ -34,6 +34,27 @@ python3 verify.py fixtures/memories/reference.json examples/report.json examples
 
 Expect three matches out of four. For your own export use the **post-approval** JSON and exact reference file. ZIPs for replay must be in inspection order. A report cannot establish trust in its own reference or prove that an unavailable snapshot never existed.
 
+## How it works
+
+```mermaid
+flowchart LR
+  A[Trusted inventory] --> B[Recovery agent]
+  C[Local ZIPs or authorized Box snapshots] --> B
+  B --> D[Restore and read back]
+  D -->|Gaps| E[Search earlier backups]
+  E --> D
+  D --> F[Review evidence]
+  F -->|Approve| G[Recheck export ZIP]
+```
+
+The agent saves progress after each snapshot. After an interruption it rechecks saved files before resuming. No model decides whether a file matches.
+
+## What the rehearsal adds
+
+On a synthetic set of 1,000 files, **700 expected names existed, 500 matched at the expected path and 800 files were restored**. The agent accepted zero incorrect files. The other 200 remained unresolved.
+
+The [benchmark](BENCHMARKS.md) compares path lookup, current-path hashing and multi-snapshot recovery against known 8 KiB originals. It includes a failed older backup. These measurements describe the fixtures only.
+
 ## Your own backups
 
 1. **Before loss**, choose a stable folder you trust. Keep your output outside that folder. The command refuses to overwrite an existing inventory.
@@ -53,9 +74,12 @@ Defaults are 128 MiB for an expanded snapshot and reference contents, 2,000 entr
 make dev                 # includes browser and QA packages
 make check               # Python tests, lint, format, type and JS syntax
 make browser             # installed Chromium or .venv/bin/playwright install chromium
+make package-check       # check committed files, links, images and evidence
 make samples             # rebuild synthetic fixtures
 make bench
 ```
+
+For Box, follow the [private Sprite setup](docs/sprite.md). The offline adapter exercises the selector with synthetic inputs. Live connector access remains unverified.
 
 Python handles the recovery engine and coordinator. Flask and Waitress serve the private interface. The client is plain browser JS, HTML, SVG and CSS. No bundler is required. Use Node for the JS syntax check. The optional recording workflow is in [the shot list](docs/submission.md).
 
