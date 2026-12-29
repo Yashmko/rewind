@@ -10,6 +10,12 @@ from pathlib import Path
 def verify(reference, report, bundle):
     ref = json.loads(Path(reference).read_bytes())
     evidence = json.loads(Path(report).read_bytes())
+    if (
+        evidence.get("reference_sha256")
+        and evidence["reference_sha256"]
+        != hashlib.sha256(Path(reference).read_bytes()).hexdigest()
+    ):
+        raise ValueError("Reference bytes differ from rehearsal")
     expected = {f["path"]: f for f in ref["files"]}
     with open(bundle, "rb") as raw:
         if hashlib.file_digest(raw, "sha256").hexdigest() != evidence["archive_sha256"]:

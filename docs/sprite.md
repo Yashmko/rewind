@@ -1,0 +1,30 @@
+# Private Sprites 2 deployment
+
+**Pending live verification.** No account or cloud resource was created. The targets below are an existing personal organization and a private Sprites 2 environment. Do not use a paid organization.
+
+1. Check [Free plan](https://docs.fly.io/about/free-plan) and the current billing dashboard. On December 29, the no-card plan listed $1 for seven days and up to three Sprites. A card-backed allowance can convert into full-month billing. Stop if unused no-card credit and zero-cost access are not confirmed. Monitor usage and stop promptly after testing.
+2. The account owner must sign in using the current Fly CLI and select an authorized Sprites 2 organization. Follow the [quickstart](https://docs.fly.io/sprites/quickstart) for an existing private Sprite or create one only after approval. The documented creation form is `fly sprites create -o ORG NAME --skip-console`. Keep its URL private. Do not mount originals.
+3. In the Fly dashboard open Connectors, choose **Box**, authorize the intended account, restrict the policy to this Sprite and save after OAuth. Confirm read access for listing folder items and downloading selected files. Use a synthetic-only test account or folder. Upload the three files in fixtures/memories to one Box folder yourself when authorized. Note their Box file IDs. Avoid other accounts matching the same connector.
+4. Inside the Sprite run `sprite-env connectors find box`. Confirm a connected match, account, usage snippet and permitted paths. [Fly discovery](https://docs.fly.io/sprites/sprites-2/connectors) supplies connector.gateway_base_url. This adapter permits the Sprites 2 internal HTTP gateway under /v1/gateway/box, optional connection segments and the standard Box /2.0 API prefix. No Authorization header is added by Rewind. Review access policy if the returned format differs. Never substitute a guessed gateway.
+5. From this project on your trusted computer with flyctl and tar, run the following only after confirming free credit. The script uses [fly sprites exec](https://docs.fly.io/flyctl/cmd/fly_sprites_exec) to stream an allowlist, install in a new directory, test a root listing and start the loopback service. It does not create a machine. Confirm Python 3.11+, venv and pip inside the Sprite first.
+
+```sh
+export FLY_ORG='your-personal-org' SPRITE='your-private-sprite'
+CONFIRM_FREE_CREDIT=yes sh scripts/sprite.sh
+```
+
+Visit http://127.0.0.1:7341 through CLI port forwarding. If automatic forwarding is unavailable, try `fly sprites proxy -o "$FLY_ORG" -s "$SPRITE" 7341` in another terminal with a free local port. Never expose the service publicly. To restart in the same deployment use `fly sprites exec -o "$FLY_ORG" -s "$SPRITE" -- sh -c 'cd rewind-TIMESTAMP && exec .venv/bin/python app.py'` with the actual installed directory. Preserve the same default home and browser origin.
+
+6. Choose **Connect Box**. A successful first listing establishes connection status. Browse to the test folder and choose 0.zip as latest, 1.zip as earlier and reference.json as trusted inventory. Keep all selected items on one page of 100. Earlier ZIPs are visited in list order. Approve the three verified files and download the evidence. Verify locally with the known fixture reference as in the README.
+7. For an independent live integration gate, run inside that deployment directory on the Sprite in an interactive terminal. Use numeric Box IDs in the specified order. The command requests approval before packing.
+
+```sh
+.venv/bin/python connector.py
+.venv/bin/python live_check.py REFERENCE_ID LATEST_ID EARLIER_ID
+```
+
+A passing run requires listing, authorized downloads, one latest and two earlier copies, one gap and a reverified export. Record a sanitized run and status in VERIFICATION.md. Test restart and private forwarding there too. Stop the service and review resource usage. The owner should retire temporary resources when done, after preserving required evidence. Do not publish private URLs or account data.
+
+## Offline development
+
+`REWIND_OFFLINE_BOX=1 .venv/bin/python app.py` serves the same selector backed by the synthetic memories folder. The interface labels the adapter. The live command explicitly refuses this mode. Transport tests simulate provider responses and timeouts. These checks do not establish that a live account has the right URL, redirects or scopes.

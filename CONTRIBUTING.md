@@ -1,0 +1,2 @@
+# Contributing
+Use synthetic ZIPs and keep secrets, job data and private filenames out of patches. Run `make dev check browser` on Linux with Chromium and Node installed. Changes to verification should include a failing example, a positive control and independent read-back. Keep the sample generator deterministic. Document any change to the trust boundary, supported limits, deployment or reports. Only claim a live integration with authorized, reproducible evidence.

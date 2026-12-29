@@ -1,0 +1,207 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>REWIND recovery evidence</title>
+<style>body{max-width:880px;margin:6% auto;padding:1rem;font:16px/1.6 system-ui;color:#152724}table{width:100%;text-align:left}td,th{border-bottom:1px solid #ccc;padding:.5rem}pre{white-space:pre-wrap}body,pre{overflow-wrap:anywhere}section{overflow:auto}</style>
+<h1>REWIND · Device loss</h1><p>1 from latest → 3 of 4 restored, including 2 from earlier ZIPs.</p><section><table><tr><th>File<th>Latest path<th>Rehearsal<th>Source (0 = latest)</tr><tr><td>Coast.png</td><td>VERIFIED</td><td>VERIFIED</td><td>0</td></tr><tr><td>First snow.png</td><td>CHANGED</td><td>RECOVERED</td><td>1</td></tr><tr><td>Cabin.png</td><td>MISSING</td><td>RECOVERED</td><td>1</td></tr><tr><td>Summit.png</td><td>MISSING</td><td>UNRESOLVED</td><td>—</td></tr></table></section>
+<p>Changed can mean edited. Recovery means an exact temporary copy, not necessarily readable media. Check exported paths below.</p><h2>Evidence</h2><pre>{
+  &quot;reference&quot;: {
+    &quot;created&quot;: &quot;2026-12-26T08:00:00+00:00&quot;,
+    &quot;snapshot&quot;: &quot;memories&quot;,
+    &quot;version&quot;: 1
+  },
+  &quot;rows&quot;: [
+    {
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;Coast.png&quot;,
+        &quot;size&quot;: 3919,
+        &quot;sha256&quot;: &quot;db338daf41acda21956002f05e6bd99be11b14736e9f87a51c90d96784469b99&quot;
+      },
+      &quot;current&quot;: &quot;VERIFIED&quot;,
+      &quot;status&quot;: &quot;VERIFIED&quot;,
+      &quot;options&quot;: [
+        {
+          &quot;path&quot;: &quot;Coast.png&quot;,
+          &quot;size&quot;: 3919,
+          &quot;snapshot&quot;: 0,
+          &quot;sha256&quot;: &quot;db338daf41acda21956002f05e6bd99be11b14736e9f87a51c90d96784469b99&quot;
+        }
+      ],
+      &quot;observed&quot;: {
+        &quot;path&quot;: &quot;Coast.png&quot;,
+        &quot;size&quot;: 3919,
+        &quot;snapshot&quot;: 0,
+        &quot;sha256&quot;: &quot;db338daf41acda21956002f05e6bd99be11b14736e9f87a51c90d96784469b99&quot;
+      },
+      &quot;source&quot;: {
+        &quot;path&quot;: &quot;Coast.png&quot;,
+        &quot;size&quot;: 3919,
+        &quot;snapshot&quot;: 0,
+        &quot;sha256&quot;: &quot;db338daf41acda21956002f05e6bd99be11b14736e9f87a51c90d96784469b99&quot;
+      },
+      &quot;media&quot;: &quot;PNG decoded · 640 × 400&quot;
+    },
+    {
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;First snow.png&quot;,
+        &quot;size&quot;: 3883,
+        &quot;sha256&quot;: &quot;79328c549435ae7274a6abb46d65fc927f452a749429de2a0d2b247f160d5a1e&quot;
+      },
+      &quot;current&quot;: &quot;CHANGED&quot;,
+      &quot;status&quot;: &quot;RECOVERED&quot;,
+      &quot;options&quot;: [
+        {
+          &quot;path&quot;: &quot;First snow.png&quot;,
+          &quot;size&quot;: 3883,
+          &quot;snapshot&quot;: 1,
+          &quot;sha256&quot;: &quot;79328c549435ae7274a6abb46d65fc927f452a749429de2a0d2b247f160d5a1e&quot;
+        }
+      ],
+      &quot;observed&quot;: {
+        &quot;path&quot;: &quot;First snow.png&quot;,
+        &quot;size&quot;: 120,
+        &quot;snapshot&quot;: 0,
+        &quot;sha256&quot;: &quot;ce96fd5c7886060b016cc8727f9598f76e05bff8e48d901dc27a3d54593e9e90&quot;
+      },
+      &quot;source&quot;: {
+        &quot;path&quot;: &quot;First snow.png&quot;,
+        &quot;size&quot;: 3883,
+        &quot;snapshot&quot;: 1,
+        &quot;sha256&quot;: &quot;79328c549435ae7274a6abb46d65fc927f452a749429de2a0d2b247f160d5a1e&quot;
+      },
+      &quot;media&quot;: &quot;PNG decoded · 640 × 400&quot;
+    },
+    {
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;Cabin.png&quot;,
+        &quot;size&quot;: 3853,
+        &quot;sha256&quot;: &quot;b677a8a8b877bbd20ea2c73f6a7bf6822a43f80f9f7820406f55c5c998305440&quot;
+      },
+      &quot;current&quot;: &quot;MISSING&quot;,
+      &quot;status&quot;: &quot;RECOVERED&quot;,
+      &quot;options&quot;: [
+        {
+          &quot;path&quot;: &quot;Cabin.png&quot;,
+          &quot;size&quot;: 3853,
+          &quot;snapshot&quot;: 1,
+          &quot;sha256&quot;: &quot;b677a8a8b877bbd20ea2c73f6a7bf6822a43f80f9f7820406f55c5c998305440&quot;
+        }
+      ],
+      &quot;source&quot;: {
+        &quot;path&quot;: &quot;Cabin.png&quot;,
+        &quot;size&quot;: 3853,
+        &quot;snapshot&quot;: 1,
+        &quot;sha256&quot;: &quot;b677a8a8b877bbd20ea2c73f6a7bf6822a43f80f9f7820406f55c5c998305440&quot;
+      },
+      &quot;media&quot;: &quot;PNG decoded · 640 × 400&quot;
+    },
+    {
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;Summit.png&quot;,
+        &quot;size&quot;: 3862,
+        &quot;sha256&quot;: &quot;e998ff3d8a1517da30530a8b4e5587e08e498b68ea49aba636c4daa57bb5fc08&quot;
+      },
+      &quot;current&quot;: &quot;MISSING&quot;,
+      &quot;status&quot;: &quot;UNRESOLVED&quot;,
+      &quot;options&quot;: []
+    }
+  ],
+  &quot;extras&quot;: [],
+  &quot;snapshots&quot;: [
+    {
+      &quot;index&quot;: 0,
+      &quot;sha256&quot;: &quot;db4bb6294fdd8bf43aa00383dce4884f4bc23c8368eb52fde8046963206aeae7&quot;,
+      &quot;files&quot;: 2
+    },
+    {
+      &quot;index&quot;: 1,
+      &quot;sha256&quot;: &quot;a76eeeaff3d64e6a3c02ef9b4e5e8bbfaf64c9eed849164d7c49ac7794d15487&quot;,
+      &quot;files&quot;: 2
+    }
+  ],
+  &quot;examined&quot;: 4,
+  &quot;verified&quot;: 3,
+  &quot;earlier&quot;: 2,
+  &quot;labels&quot;: [
+    &quot;0.zip&quot;,
+    &quot;1.zip&quot;
+  ],
+  &quot;mode&quot;: &quot;Local ZIP&quot;,
+  &quot;reference_sha256&quot;: &quot;7238cf4a79a1032408a406b0877a86c503eed69b724e6c61e3738767d79c89f7&quot;,
+  &quot;exported&quot;: [
+    &quot;Coast.png&quot;,
+    &quot;First snow.png&quot;,
+    &quot;Cabin.png&quot;
+  ],
+  &quot;archive_sha256&quot;: &quot;3693d3672ae7af443798e5eb924d1b420dbc53e91d51de47f621039f5dd87508&quot;,
+  &quot;events&quot;: [
+    {
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.203213+00:00&quot;,
+      &quot;state&quot;: &quot;CREATED&quot;,
+      &quot;message&quot;: &quot;Using selected backups only&quot;
+    },
+    {
+      &quot;state&quot;: &quot;DISCOVERING&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.207115+00:00&quot;,
+      &quot;message&quot;: &quot;Starting from saved inputs&quot;
+    },
+    {
+      &quot;state&quot;: &quot;VALIDATING&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.217592+00:00&quot;,
+      &quot;message&quot;: &quot;Checking ZIP safety&quot;
+    },
+    {
+      &quot;state&quot;: &quot;RESTORING&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.223437+00:00&quot;,
+      &quot;message&quot;: &quot;Reading backup entries&quot;
+    },
+    {
+      &quot;state&quot;: &quot;VERIFYING&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.236836+00:00&quot;,
+      &quot;message&quot;: &quot;Checking restored bytes&quot;
+    },
+    {
+      &quot;state&quot;: &quot;CHECKPOINT&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.274803+00:00&quot;,
+      &quot;message&quot;: &quot;Snapshot 1 · 2 files examined · 1 exact copies so far&quot;
+    },
+    {
+      &quot;state&quot;: &quot;SEARCHING_ALTERNATIVES&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.275882+00:00&quot;,
+      &quot;message&quot;: &quot;Looking for exact matches in an earlier backup&quot;
+    },
+    {
+      &quot;state&quot;: &quot;VALIDATING&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.280871+00:00&quot;,
+      &quot;message&quot;: &quot;Checking ZIP safety&quot;
+    },
+    {
+      &quot;state&quot;: &quot;RESTORING&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.283581+00:00&quot;,
+      &quot;message&quot;: &quot;Reading backup entries&quot;
+    },
+    {
+      &quot;state&quot;: &quot;VERIFYING&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.290291+00:00&quot;,
+      &quot;message&quot;: &quot;Checking restored bytes&quot;
+    },
+    {
+      &quot;state&quot;: &quot;CHECKPOINT&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.311254+00:00&quot;,
+      &quot;message&quot;: &quot;Snapshot 2 · 2 files examined · 3 exact copies so far&quot;
+    },
+    {
+      &quot;state&quot;: &quot;AWAITING_APPROVAL&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:33:49.317841+00:00&quot;,
+      &quot;message&quot;: &quot;Choose exact copies to export&quot;
+    },
+    {
+      &quot;state&quot;: &quot;EXPORTING&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:34:38.199025+00:00&quot;,
+      &quot;message&quot;: &quot;Checking approved copies&quot;
+    },
+    {
+      &quot;state&quot;: &quot;PARTIAL&quot;,
+      &quot;at&quot;: &quot;2026-12-29T07:34:38.232429+00:00&quot;,
+      &quot;message&quot;: &quot;Archive re-opened and verified&quot;
+    }
+  ],
+  &quot;state&quot;: &quot;PARTIAL&quot;
+}</pre>

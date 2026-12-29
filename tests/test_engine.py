@@ -168,3 +168,32 @@ class Engine(unittest.TestCase):
         r = rw.rehearse(sorted(self.d.glob("*.zip")), m, self.work)
         self.assertIn("Both reference", r["rows"][1]["pairing"])
         self.assertEqual((self.work / "1").read_bytes(), b"b")
+
+    def test_apple_content_ids(self):
+        from subprocess import CompletedProcess
+
+        from inventory import identify_pairs
+
+        m = build(self.d, {"a.jpg": b"a", "b.mov": b"b", "c.mov": b"c"}, [])
+        content = b"575357d6-82cb-4542-a227-8dec41df9575"
+        with patch(
+            "inventory.subprocess.run",
+            side_effect=[
+                CompletedProcess([], 0, stdout=x) for x in (content, content, b"")
+            ],
+        ):
+            identify_pairs(m, self.d)
+        self.assertEqual(m["files"][0]["pair"], m["files"][1]["pair"])
+        self.assertNotIn("pair", m["files"][2])
+
+    def test_evidence_replay(self):
+        from replay import replay
+
+        r = self.trial({"x": b"original"}, {"x": b"edited"}, {"other": b"original"})
+        ref = self.d / "reference.json"
+        r["reference_sha256"] = rw.digest(ref)
+        paths = [self.d / "0.zip", self.d / "1.zip"]
+        self.assertEqual(replay(ref, r, paths), 1)
+        r["rows"][0]["current"] = "VERIFIED"
+        with self.assertRaisesRegex(rw.Invalid, "current"):
+            replay(ref, r, paths)

@@ -207,3 +207,30 @@ class Transport(unittest.TestCase):
             dest = Path(d) / "out"
             self.box.download("123", dest)
             self.assertEqual(dest.read_bytes(), b"abc123")
+
+    def test_live_command_with_mock_transport(self):
+        """Drive the live verification CLI using fixture responses, with no external requests."""
+        import live_check
+
+        data = ROOT / "memories"
+
+        def request(box, url):
+            response = MagicMock(status=200, length=0)
+            if "/folders/" in url:
+                response.read.return_value = b'{"entries":[],"total_count":0}'
+            else:
+                name = {"11": "reference.json", "12": "0.zip", "13": "1.zip"}[
+                    url.split("/")[-2]
+                ]
+                response.read.side_effect = [(data / name).read_bytes(), b""]
+            return MagicMock(), response
+
+        with (
+            patch("connector.gateway", return_value="fixture"),
+            patch.object(connector.Box, "request", request),
+            patch("builtins.input", return_value="y"),
+            patch("builtins.print") as log,
+            patch.dict(os.environ, REWIND_OFFLINE_BOX="0"),
+        ):
+            live_check.run("11", "12", "13")
+            self.assertIn("PASS", log.call_args.args[0])

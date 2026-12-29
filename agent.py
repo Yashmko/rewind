@@ -56,7 +56,9 @@ def expire(root):
             if folder.name in ACTIVE:
                 continue
             file = folder / "state"
-            if time.time() - (file if file.exists() else folder).stat().st_mtime > TTL:
+            if (folder / "cancel").exists() or time.time() - (
+                file if file.exists() else folder
+            ).stat().st_mtime > TTL:
                 shutil.rmtree(folder, ignore_errors=True)
 
 
@@ -215,6 +217,8 @@ def launch(folder, selection=None):
 def discard(folder):
     with LOCK:
         if folder.name in ACTIVE:
+            (folder / "cancel").touch()
+            change(folder, "CANCELLED", "Clearing rehearsal")
             ACTIVE[folder.name].set()
             return
         shutil.rmtree(folder)
@@ -260,7 +264,11 @@ def worker(folder, stop):
             examined=report["examined"] if report else 0,
             expected=len(report["rows"]) if report else 0,
         )
-        if state != s["state"] and (not pos or state == "EXPORTING"):
+        if state != s["state"] and (
+            not pos
+            or state == "EXPORTING"
+            or not any(e["state"] == state for e in s["events"])
+        ):
             change(folder, state, msg, **stats)
         else:
             s.update(**stats, message=msg)

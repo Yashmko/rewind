@@ -75,6 +75,7 @@ def names(entries):
             ),
             "Unsafe file path",
         )
+        check(len(parts) <= 32, "Path exceeds nesting limit")
         key = "/".join(parts)
         check(key not in seen, "Duplicate or conflicting names")
         seen.add(key)
@@ -117,7 +118,7 @@ def validate(m):
             total += f["size"]
         check(total <= LIMIT, "Reference exceeds recovery limit")
         names((f["path"], False) for f in m["files"])
-        json.dumps(m, ensure_ascii=False).encode()
+        json.dumps(m, ensure_ascii=False, allow_nan=False).encode()
         return m
     except Invalid:
         raise
@@ -237,6 +238,15 @@ def media(path, name):
                 ):
                     return "Format differs from extension"
                 return f"{fmt} decoded · {im.width} × {im.height}"
+        if suffix == ".mov":
+            with path.open("rb") as stream:
+                header = stream.read(12)
+                if (
+                    header[4:8] == b"ftyp"
+                    and 12 <= int.from_bytes(header[:4], "big") <= path.stat().st_size
+                ):
+                    return "MOV container signature only · playback untested"
+                return "UNSUPPORTED · no recognized MOV signature"
         if suffix == ".txt":
             if path.stat().st_size > MB:
                 return "UNSUPPORTED · text exceeds preview limit"
@@ -315,8 +325,10 @@ def scan(report, path, work, index, notify=noop):
         direct[f["path"]] = row
     with archive(path) as z:
         members = [i for i in z.infolist() if not i.is_dir()]
-        # Prefer exact paths even when multiple reference files have identical bytes.
+        # Process known paths before unknown names.
         members.sort(key=lambda i: i.filename not in direct)
+        # Prefer the reference path. Keep the true source when duplicates exist.
+        # Each on-disk copy must be made from its recorded member.
         for pos, entry in enumerate(members):
             notify("RESTORING", pos, len(members))
             name = entry.filename
@@ -361,13 +373,6 @@ def scan(report, path, work, index, notify=noop):
                 if len(row["options"]) < 8:
                     row["options"].append(observed)
                 if row.get("source"):
-                    if (
-                        name == row["expected"]["path"]
-                        and row["source"]["snapshot"] == index
-                    ):
-                        row["source"] = observed
-                        if not index:
-                            row["status"] = "VERIFIED"
                     continue
                 row["status"] = "RECOVERABLE"
                 notify("VERIFYING", pos, len(members))
