@@ -24,3 +24,4 @@ python -m unittest -v · initial 6 recreated tests passed. No original test code
 ## Distribution checks
 
 Extracted a Git archive into an empty directory, created a new venv with scripts/install.sh and checked dependencies with pip check. Runtime-only installation passed all 37 tests and both example verification commands. Development installation passed make check. A subsequent visual check identified header wrapping at 320 px. The header is now compact at narrow widths and browser.py asserts every navigation button remains within the header.
+Final browser run against the unpacked release passed at 320, 390, 860 and 1440 px, including the header assertion. Refreshed the narrow captures. Code in the final archive matches that run.
