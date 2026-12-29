@@ -1,0 +1,76 @@
+{
+  "boot_id_changed": true,
+  "checkpoint_unchanged": true,
+  "reference_sha256": "7238cf4a79a1032408a406b0877a86c503eed69b724e6c61e3738767d79c89f7",
+  "snapshots": [
+    "db4bb6294fdd8bf43aa00383dce4884f4bc23c8368eb52fde8046963206aeae7",
+    "a76eeeaff3d64e6a3c02ef9b4e5e8bbfaf64c9eed849164d7c49ac7794d15487"
+  ],
+  "archive_sha256": "d760edca6cd83fd115c3bbdb37eeb3b50d405034d79095a8ce7a0f6c8c523eac",
+  "verified_latest": 1,
+  "verified_earlier": 2,
+  "unresolved": 1,
+  "verified_export": 3,
+  "events": [
+    {
+      "state": "CREATED",
+      "at": "2026-12-29T13:47:15.474609+00:00"
+    },
+    {
+      "state": "DISCOVERING",
+      "at": "2026-12-29T13:47:15.476373+00:00"
+    },
+    {
+      "state": "DISCOVERING",
+      "at": "2026-12-29T13:47:15.480114+00:00"
+    },
+    {
+      "state": "VALIDATING",
+      "at": "2026-12-29T13:47:16.625383+00:00"
+    },
+    {
+      "state": "RESTORING",
+      "at": "2026-12-29T13:47:16.638252+00:00"
+    },
+    {
+      "state": "VERIFYING",
+      "at": "2026-12-29T13:47:16.640515+00:00"
+    },
+    {
+      "state": "CHECKPOINT",
+      "at": "2026-12-29T13:47:16.733466+00:00"
+    },
+    {
+      "state": "SEARCHING_ALTERNATIVES",
+      "at": "2026-12-29T13:47:16.734575+00:00"
+    },
+    {
+      "state": "VALIDATING",
+      "at": "2026-12-29T13:47:17.248439+00:00"
+    },
+    {
+      "state": "RESTORING",
+      "at": "2026-12-29T13:47:17.251049+00:00"
+    },
+    {
+      "state": "VERIFYING",
+      "at": "2026-12-29T13:47:17.253459+00:00"
+    },
+    {
+      "state": "CHECKPOINT",
+      "at": "2026-12-29T13:47:17.261815+00:00"
+    },
+    {
+      "state": "AWAITING_APPROVAL",
+      "at": "2026-12-29T13:47:17.264873+00:00"
+    },
+    {
+      "state": "EXPORTING",
+      "at": "2026-12-29T13:47:32.620486+00:00"
+    },
+    {
+      "state": "PARTIAL",
+      "at": "2026-12-29T13:47:32.633784+00:00"
+    }
+  ]
+}

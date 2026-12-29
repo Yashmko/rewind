@@ -1,6 +1,6 @@
 # Private Sprites 2 deployment
 
-**Pending live verification.** No account or cloud resource was created. The targets below are an existing personal organization and a private Sprites 2 environment. Do not use a paid organization.
+This procedure was checked on December 29, 2026 with a private Sprites 2 deployment and an authorized Box account. The run used synthetic fixtures and a personal organization with no-card credit. [Verification](../VERIFICATION.md)
 
 1. Check [Free plan](https://docs.fly.io/about/free-plan) and the current billing dashboard. On December 29, the no-card plan listed $1 for seven days and up to three Sprites. A card-backed allowance can convert into full-month billing. Stop if unused no-card credit and zero-cost access are not confirmed. Monitor usage and stop promptly after testing.
 2. The account owner must sign in using the current Fly CLI and select an authorized Sprites 2 organization. Follow the [quickstart](https://docs.fly.io/sprites/quickstart) for an existing private Sprite or create one only after approval. The documented creation form is `fly sprites create -o ORG NAME --skip-console`. Keep its URL private. Do not mount originals.
@@ -29,7 +29,7 @@ A passing run requires listing, authorized downloads, one latest and two earlier
 
 `REWIND_OFFLINE_BOX=1 .venv/bin/python app.py` serves the same selector backed by the synthetic memories folder. The interface labels the adapter. The live command explicitly refuses this mode. Transport tests simulate provider responses and timeouts. These checks do not establish that a live account has the right URL, redirects or scopes.
 
-## Cold restart evidence · pending live execution
+## Cold restart evidence
 
 Use a dedicated, disposable Sprite with no other workloads. Confirm the no-card balance before any command that starts it. The deployment includes restart_check.py. Run the first command inside the installed project with the Box IDs of the unchanged synthetic reference and ZIPs. Keep the IDs private.
 
@@ -45,3 +45,14 @@ fly sprites exec -o "$FLY_ORG" -s "$SPRITE" --tty -- sh
 ```
 
 Return to the same deployment directory within an hour and run `.venv/bin/python restart_check.py` with no arguments. Approve only the three synthetic copies. The check requires a changed Linux boot ID and an identical saved report. It verifies the approved export independently before printing an allowlisted summary of timestamps, hashes and counts. Inspect the summary before sharing. Keep the session file and raw reports private. If the platform keeps the same boot ID, the check deliberately reports inconclusive. Capture the actual stop and wake confirmation separately. The checkpoint covers persistence at approval. The local process crash test separately exercises interruption during search.
+
+## Record the live rehearsal
+
+Start the service on the Sprite and forward it to private loopback with `fly sprites proxy -o "$FLY_ORG" -s "$SPRITE" 17341:7341`. Store the unchanged Memories fixtures in a Box folder named **REWIND synthetic fixtures**. From the local project with Chromium, Playwright and FFmpeg installed, run:
+
+```sh
+.venv/bin/python record.py ../live-demo --sprite-url http://127.0.0.1:17341
+sh scripts/render.sh ../live-demo docs/demo-live.srt
+```
+
+The recorder filters displayed Box listing entries and masks provider identifiers in the browser. It submits the real fixture IDs and verifies the unmodified downloaded JSON and ZIP. Share the reviewed video and sanitized evidence. The raw report and archive remain private recording inputs.

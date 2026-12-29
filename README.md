@@ -4,7 +4,7 @@
 
 Try a recovery before you need one. Rewind restores real copies from ZIP backups, reads each copy back and checks it against a trusted inventory. If a file is missing or different, it looks for the original bytes under other names and in earlier backups. You choose which copies to keep.
 
-**Local development complete — live competition integration pending.**
+**Verified live on a private Fly.io Sprite using the official Box connector.** One file matched the latest backup, two came from the earlier backup and one remained unresolved. The approval checkpoint survived a cold restart. [Verification](VERIFICATION.md)
 
 ![Rewind home](docs/desktop.png)
 
@@ -86,7 +86,7 @@ make samples             # rebuild synthetic fixtures
 make bench
 ```
 
-For Box, follow the [private Sprite setup](docs/sprite.md). The offline adapter exercises the selector with synthetic inputs. Live connector access remains unverified.
+For Box, follow the [private Sprite setup](docs/sprite.md). The Box connector fetched both synthetic snapshots during the live rehearsal. The offline adapter is available for local development.
 
 Python handles the recovery engine and coordinator. Flask and Waitress serve the private interface. The client is plain browser JS, HTML, SVG and CSS. No bundler is required. Use Node for the JS syntax check. The optional recording workflow is in [the shot list](docs/submission.md).
 

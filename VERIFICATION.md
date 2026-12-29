@@ -30,4 +30,11 @@ Final browser run against the unpacked release passed at 320, 390, 860 and 1440 
 
 The latest-only full-content index found 600 of 1,000 files in 19.75 ms including 100 renamed files. The multi-snapshot run restored 800 in 309.25 ms with no incorrect accepts. Both reported 25.5 MiB peak RSS. The 100-file unreadable-older case produced 60 correct results from both. See BENCHMARKS.md for measured timings and scope.
 
-39 Python tests passed locally including the new renamed-file baseline and the restart gate with simulated transport and boot IDs. Neither that test nor the local video establishes a real Sprite restart or Box authorization. The official CLI was installed separately and its cold-stop semantics checked. No account-specific credit, live transfer, deployment or restart has been verified.
+39 Python tests passed locally including the new renamed-file baseline and the restart gate with simulated transport and boot IDs. Neither that test nor the local video establishes a real Sprite restart or Box authorization. The official CLI was installed separately and its cold-stop semantics checked. These were the checks available at the v0.1.1 release.
+
+## Live Sprite and Box verification · December 29, 2026
+
+- The owner confirmed a Free personal organization with $1.00 of unexpired no-card credit before provisioning. Created one dedicated Sprites 2 instance with admin-only access, one vCPU, one GiB of RAM and a 20-second idle timeout. The deployed v0.1.1 service ran on Python 3.14.8 and responded via Fly’s loopback TCP proxy.
+- Authorized Box through the Fly dashboard following an initial OAuth exchange failure. Successful discovery and Box folder listing were observed. Uploaded only the three synthetic Memories fixtures to a dedicated folder through the gateway’s advertised multipart endpoint. The Box credentials stayed with the gateway.
+- The live Box job downloaded the reference and two ZIPs through the gateway. Their hashes matched the checked-in fixture hashes. The timeline recorded one exact copy from the latest ZIP, an automatic search of the earlier ZIP, two more exact copies and one unresolved path.
+- After `fly sprites stop --cold` and `fly sprites start`, the Linux boot ID changed and the approval report digest remained identical. The job still awaited approval. The independent verifier checked three exported files against four expected, including each restored file’s digest and the ZIP inventory. This restart test checks persistence at the approval checkpoint. [Sanitized live evidence](docs/box-restart-evidence.json)

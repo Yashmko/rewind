@@ -1,0 +1,58 @@
+1
+00:00:00,000 --> 00:00:08,950
+Live Fly.io Sprite  •  Synthetic Box backups
+An upload finished. What would survive if the device vanished?
+
+2
+00:00:09,000 --> 00:00:15,500
+Choose the latest ZIP and an earlier one.
+No original files go into this rehearsal.
+
+3
+00:00:15,550 --> 00:00:22,950
+Add the trusted inventory created before loss.
+It records the expected names, sizes and hashes.
+
+4
+00:00:23,000 --> 00:00:29,950
+Two expected paths are present today.
+Only one file matches in the latest backup.
+
+5
+00:00:30,000 --> 00:00:36,950
+Rewind writes matching copies, then reads them back.
+Three of the four files pass across both backups.
+
+6
+00:00:37,000 --> 00:00:46,950
+First snow changed. It could be a legitimate edit.
+The earlier copy matches the reference exactly.
+
+7
+00:00:47,000 --> 00:00:54,950
+Summit is still missing.
+Rewind leaves it unresolved and out of the export.
+
+8
+00:00:55,000 --> 00:01:03,950
+The recorded timeline shows the automatic search.
+The second snapshot rescued two files.
+
+9
+00:01:04,000 --> 00:01:11,950
+Review the three verified copies.
+Only the files you approve go into recovery.zip.
+
+10
+00:01:12,000 --> 00:01:19,950
+Rewind checks the finished ZIP again before download.
+The backup archives stay untouched.
+
+11
+00:01:20,000 --> 00:01:24,950
+Save the report and machine-readable evidence.
+
+12
+00:01:25,000 --> 00:01:30,000
+Independent check  •  3 exported files match, 1 missing
+Fly.io Sprites 2  •  Official Box connector
