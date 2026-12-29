@@ -16,6 +16,10 @@ from verify import verify
 
 def capture(p, name):
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), name
+    assert p.locator("nav").evaluate("""nav => [...nav.querySelectorAll('button')].every(b=>{
+        const r=b.getBoundingClientRect(),n=nav.getBoundingClientRect()
+        return r.top>=n.top && r.bottom<=n.bottom
+    })"""), name
     if os.environ.get("CAPTURE"):
         p.screenshot(path="docs/" + name + ".png", full_page=True)
 

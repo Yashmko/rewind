@@ -20,3 +20,7 @@ python -m unittest -v · initial 6 recreated tests passed. No original test code
 | Why Sprites? | A separate persistent recovery environment can access cloud backups without originals or provider keys. Actual hosting and connector use are still release gates. |
 | Can a green result hide gaps? | Missing files stay visible. Limited mode has no percentage. Media status and selected export coverage remain separate. |
 | Is it private? | Single-user loopback, no public upload route, dedicated data directory. A local account with access can read files. Security review is internal, not a third-party certification. |
+
+## Distribution checks
+
+Extracted a Git archive into an empty directory, created a new venv with scripts/install.sh and checked dependencies with pip check. Runtime-only installation passed all 37 tests and both example verification commands. Development installation passed make check. A subsequent visual check identified header wrapping at 320 px. The header is now compact at narrow widths and browser.py asserts every navigation button remains within the header.

@@ -688,3 +688,21 @@ main:focus-visible {
     padding: 0 7px;
   }
 }
+@media (max-width: 365px) {
+  nav .line {
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+  nav .line button {
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  nav .line button[data-action="box"] i {
+    display: none;
+  }
+  nav .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+}
