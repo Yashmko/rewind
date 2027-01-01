@@ -2,6 +2,10 @@
 
 **Would your backup survive losing your device?**
 
+**[▶ Watch the 84-second Hack-mas demo](https://github.com/Yashmko/rewind/releases/download/v0.1.2/REWIND-Hackmas.mp4)** · [Hack-mas announcement on X](https://x.com/heisyaashhh/status/2138948929572282813) · [Original 90-second live recording](https://github.com/Yashmko/rewind/releases/download/v0.1.2/REWIND.mp4)
+
+The narrated presentation uses actual live recovery footage, AI-generated narration, original instrumental music, and a clearly labeled synthetic benchmark.
+
 Try a recovery before you need one. Rewind restores real copies from ZIP backups, reads each copy back and checks it against a trusted inventory. If a file is missing or different, it looks for the original bytes under other names and in earlier backups. You choose which copies to keep.
 
 **Verified live on a private Fly.io Sprite using the official Box connector.** One file matched the latest backup, two came from the earlier backup and one remained unresolved. The approval checkpoint survived a cold restart. [Verification](VERIFICATION.md)
